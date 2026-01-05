@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="row g-4">
+
+    <!-- CUSTOMER INFO -->
+    <div class="col-md-4">
+        <div class="card bg-gradient-blue shadow">
+            <div class="card-body">
+                <div class="d-flex align-items-center mb-3">
+                    <div class="icon-circle me-3">
+                        <i class="bi bi-person-fill"></i>
+                    </div>
+                    <h5 class="mb-0">Customer Info</h5>
+                </div>
+
+                <p><strong>Name:</strong> {{ customer.name }}</p>
+                <p><strong>Phone:</strong> {{ customer.phone }}</p>
+                <p><strong>Email:</strong> {{ customer.email }}</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- DUE AMOUNT -->
+    <div class="col-md-4">
+        <div class="card bg-gradient-orange shadow text-center">
+            <div class="card-body">
+                <div class="icon-circle mx-auto mb-3">
+                    <i class="bi bi-exclamation-circle-fill"></i>
+                </div>
+                <h5>Total Due</h5>
+                <h2>৳ {{ due_amount }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <!-- SUMMARY -->
+    <div class="col-md-4">
+        <div class="card bg-gradient-green shadow text-center">
+            <div class="card-body">
+                <div class="icon-circle mx-auto mb-3">
+                    <i class="bi bi-graph-up-arrow"></i>
+                </div>
+                <h5>Summary</h5>
+                <p>Purchases: {{ purchases|length }}</p>
+                <p>Payments: {{ payments|length }}</p>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- PURCHASE HISTORY -->
+<div class="card shadow mt-4">
+    <div class="card-header bg-primary text-white">
+        <i class="bi bi-cart-fill"></i> Purchase History
+    </div>
+    <div class="card-body">
+        <table class="table table-hover">
+            <thead class="table-primary">
+                <tr>
+                    <th>Date</th>
+                    <th>Amount</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for p in purchases %}
+                <tr>
+                    <td>{{ p.date }}</td>
+                    <td class="fw-bold text-danger">৳ {{ p.amount }}</td>
+                    <td>{{ p.description }}</td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="3">No purchases found</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- PAYMENT HISTORY -->
+<div class="card shadow mt-4">
+    <div class="card-header bg-success text-white">
+        <i class="bi bi-cash-coin"></i> Payment History
+    </div>
+    <div class="card-body">
+        <table class="table table-hover">
+            <thead class="table-success">
+                <tr>
+                    <th>Date</th>
+                    <th>Amount</th>
+                    <th>Method</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for pay in payments %}
+                <tr>
+                    <td>{{ pay.date }}</td>
+                    <td class="fw-bold text-success">৳ {{ pay.amount }}</td>
+                    <td>{{ pay.method }}</td>
+                    <td>
+                        <span class="badge bg-{% if pay.status == 'success' %}success{% else %}secondary{% endif %}">
+                            {{ pay.status|title }}
+                        </span>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="4">No payments found</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

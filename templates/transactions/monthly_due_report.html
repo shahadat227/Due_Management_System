@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card shadow-sm">
+    <div class="card-body">
+        <h4>Monthly Due Report</h4>
+
+        <form method="get" class="row g-3 mb-3">
+            <div class="col-md-4">
+                <input type="number" name="month" class="form-control" placeholder="Month" required>
+            </div>
+            <div class="col-md-4">
+                <input type="number" name="year" class="form-control" placeholder="Year" required>
+            </div>
+            <div class="col-md-4">
+                <button class="btn btn-dark w-100">Generate</button>
+            </div>
+        </form>
+
+        <table class="table table-bordered">
+            <thead class="table-dark">
+                <tr>
+                    <th>Customer</th>
+                    <th>Phone</th>
+                    <th>Due</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in report_data %}
+                <tr>
+                    <td>{{ row.customer.name }}</td>
+                    <td>{{ row.customer.phone }}</td>
+                    <td class="text-danger">৳ {{ row.due }}</td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="3">No data</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <h5 class="text-end">Grand Total: ৳ {{ grand_total_due }}</h5>
+    </div>
+</div>
+{% endblock %}

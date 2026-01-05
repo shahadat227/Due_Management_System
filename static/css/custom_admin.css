@@ -1,0 +1,84 @@
+/* Center the login form in the middle */
+.login-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height:85vh; /* fill most of the screen vertically */
+    background:rgba(37, 150, 190); /* page background */
+    padding: 20px;
+}
+
+/* Login card styling */
+.login-card {
+    background: linear-gradient(135deg, #6a11cb, #2575fc); /* colorful gradient card */
+    padding: 40px 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    width: 400px;
+    max-width: 90%;
+    color: white;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.login-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+}
+
+/* Form heading */
+.login-title {
+    margin-bottom: 30px;
+    font-weight: 700;
+    font-size: 28px;
+}
+
+/* Input fields */
+.login-card input {
+    width: 100%;
+    padding: 12px 15px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+.login-card input:focus {
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.7);
+}
+
+/* Login button */
+.login-btn {
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #ff416c, #ff4b2b);
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.login-btn:hover {
+    background: linear-gradient(90deg, #ff4b2b, #ff416c);
+    transform: translateY(-2px);
+}
+
+/* Optional: form inputs placeholder color */
+.login-card input::placeholder {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* Form error messages (if using Django messages) */
+.login-card .errorlist {
+    color: #ffdddd;
+    list-style: none;
+    padding: 0;
+    margin-bottom: 10px;
+    font-size: 14px;
+    text-align: left;
+}
